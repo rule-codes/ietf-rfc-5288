@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`5288` {
-    @frozen public struct Nonce: Sendable, Hashable {
+    @frozen public struct Nonce: Hashable {
         public let salt: [Byte]
 
         public let explicit: [Byte]
