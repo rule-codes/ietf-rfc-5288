@@ -1,10 +1,32 @@
 # ietf-rfc-5288
 
-Use this package when you protect or open a TLS 1.2 record with AES-GCM and need its nonce. Start from `IETF.RFC.`5288`.Nonce`. For the key block that holds the salt, and the additional data of the record, use ietf-rfc-5246. It does no cryptography itself, and it doesn't hold the RSA and DHE cipher suites of RFC 5288.
+Use this package when you form the nonce of a TLS 1.2 record protected with AES-GCM, as RFC 5288 defines it.
 
-## Laws
+Class: standard.
 
-- A nonce is 12 bytes: 4 bytes of salt, then 8 explicit bytes. Other lengths are refused.
-- The salt is the client_write_IV or server_write_IV of the key block, and it is never sent.
-- The explicit bytes are sent in front of each record's ciphertext. `IETF.RFC.`5288`.Nonce.init(salt:sequenceNumber:)` uses the record's 64-bit sequence number, big-endian, which keeps each nonce unique for a key.
-- `IETF.RFC.`5288`.Nonce.init(salt:fragment:)` reads the explicit bytes from the start of a received fragment, and refuses a fragment shorter than 8 bytes.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-5288", branch: "main")`
+- `.product(name: "IETF RFC 5288", package: "ietf-rfc-5288")`
+
+## Products
+
+- `IETF RFC 5288` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_5288
+
+- `IETF.RFC.5288` (enum)
+- `IETF.RFC.5288.Nonce` (struct)
+- `IETF.RFC.5288.Nonce.Error` (enum)
