@@ -21,9 +21,9 @@ extension IETF.RFC.`5288` {
 }
 
 extension IETF.RFC.`5288`.Nonce {
-    public static let saltLength = 4
+    public static var saltLength: Int { 4 }
 
-    public static let explicitLength = 8
+    public static var explicitLength: Int { 8 }
 
     public init(salt: [Byte], sequenceNumber: UInt64) throws(Error) {
         guard salt.count == Self.saltLength else { throw .saltLength(salt.count) }
